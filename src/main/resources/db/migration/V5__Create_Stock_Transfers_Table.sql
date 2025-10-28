@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS stock_transfers (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    product_id BIGINT NOT NULL,
+    from_warehouse_id BIGINT NOT NULL,
+    to_warehouse_id BIGINT NOT NULL,
+    quantity INT NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    reference VARCHAR(255),
+    notes TEXT,
+    transfer_date DATETIME NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
+    FOREIGN KEY (from_warehouse_id) REFERENCES warehouses(id) ON DELETE CASCADE,
+    FOREIGN KEY (to_warehouse_id) REFERENCES warehouses(id) ON DELETE CASCADE,
+    INDEX idx_product_id (product_id),
+    INDEX idx_from_warehouse_id (from_warehouse_id),
+    INDEX idx_to_warehouse_id (to_warehouse_id),
+    INDEX idx_status (status),
+    INDEX idx_transfer_date (transfer_date)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
