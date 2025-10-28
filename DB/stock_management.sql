@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 28, 2025 at 10:12 AM
+-- Generation Time: Oct 28, 2025 at 04:36 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -56,8 +56,12 @@ CREATE TABLE `categories` (
 --
 
 INSERT INTO `categories` (`id`, `name`, `description`, `created_at`, `updated_at`) VALUES
-(1, 'ICT', 'Affordable', '2025-10-27 08:57:25', '2025-10-27 08:57:25'),
-(2, 'Electronic ', 'All IOT based Tools', '2025-10-27 13:50:34', '2025-10-27 13:50:34');
+(2, 'Electronic ', 'All IOT based Tools, Devices and gadgets powered by electricity (e.g., TVs, phones, computers).', '2025-10-27 13:50:34', '2025-10-28 15:16:21'),
+(3, 'Home Goods', 'Items for interior decoration, maintenance, and functional living spaces (e.g., bedding, kitchenware, furniture).', '2025-10-28 15:13:56', '2025-10-28 15:13:56'),
+(4, 'Apparel & Clothing', 'Wearable items for men, women, and children (e.g., shirts, pants, outerwear, uniforms).', '2025-10-28 15:14:23', '2025-10-28 15:14:23'),
+(5, 'Beauty & Personal Care', 'Products used for hygiene, grooming, and cosmetic enhancement (e.g., makeup, skincare, shampoo).', '2025-10-28 15:14:45', '2025-10-28 15:14:45'),
+(6, 'Sports & Outdoors', 'Equipment, gear, and clothing for athletic activities, exercise, and camping/hiking (e.g., balls, tents, bikes).', '2025-10-28 15:15:08', '2025-10-28 15:15:08'),
+(7, 'Jewelry & Watches', 'Decorative items worn for personal adornment (e.g., rings, necklaces, bracelets).', '2025-10-28 15:16:01', '2025-10-28 15:16:01');
 
 -- --------------------------------------------------------
 
@@ -99,9 +103,10 @@ CREATE TABLE `inventory` (
 --
 
 INSERT INTO `inventory` (`warehouse_id`, `product_id`, `quantity`) VALUES
-(1, 2, 3),
-(2, 2, 80),
-(3, 2, 4);
+(1, 2, 5),
+(1, 6, 350),
+(2, 6, 50),
+(3, 3, 12);
 
 -- --------------------------------------------------------
 
@@ -129,8 +134,12 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`id`, `sku`, `name`, `category_id`, `supplier_id`, `unit_price`, `reorder_level`, `is_active`, `created_at`, `updated_at`, `price`, `quantity`) VALUES
-(2, 'LOGI-M185', 'Logitech Mouse M185', 1, 1, 15.90, 10, 0, '2025-10-27 08:39:21', '2025-10-27 13:49:49', NULL, NULL),
-(3, 'RC-001', 'ESP-32 ', 1, NULL, 0.00, 20, 1, '2025-10-27 13:51:40', '2025-10-27 13:51:40', NULL, NULL);
+(2, 'LOGI-M185', 'Logitech Mouse M185', 2, 1, 4500.00, 10, 1, '2025-10-27 08:39:21', '2025-10-28 15:16:49', NULL, NULL),
+(3, 'RC-001', 'ESP-32 Controller', 2, NULL, 14500.00, 20, 1, '2025-10-27 13:51:40', '2025-10-28 15:25:10', NULL, NULL),
+(4, 'SKU-HP-001', 'HP Laptop 15\"', 2, NULL, 750000.00, 5, 1, '2025-10-28 15:22:54', '2025-10-28 15:22:54', NULL, NULL),
+(5, 'SKU-SM-002', 'Samsung Smart TV 43\"', 2, NULL, 580000.00, 2, 1, '2025-10-28 15:23:22', '2025-10-28 15:23:22', NULL, NULL),
+(6, 'SKU-AF-009', 'Adidas Football', 6, NULL, 35000.00, 10, 1, '2025-10-28 15:24:08', '2025-10-28 15:24:08', NULL, NULL),
+(7, 'SKU-SW-012', 'Silver Wrist Watch', 4, NULL, 150000.00, 3, 1, '2025-10-28 15:24:52', '2025-10-28 15:24:52', NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -244,7 +253,9 @@ CREATE TABLE `stock_adjustments` (
 --
 
 INSERT INTO `stock_adjustments` (`id`, `warehouse_id`, `product_id`, `delta`, `reason`, `reference`, `adjusted_by`, `adjusted_at`) VALUES
-(1, 2, 2, 20, 'FOUND', '', NULL, '2025-10-27 15:01:18');
+(1, 2, 2, 20, 'FOUND', '', NULL, '2025-10-27 15:01:18'),
+(2, 1, 2, 2, 'FOUND', '', NULL, '2025-10-28 13:11:34'),
+(3, 1, 6, -150, 'OTHER', '', NULL, '2025-10-28 15:32:52');
 
 -- --------------------------------------------------------
 
@@ -270,7 +281,11 @@ CREATE TABLE `stock_movements` (
 
 INSERT INTO `stock_movements` (`id`, `created_at`, `movement_date`, `notes`, `quantity`, `reference`, `type`, `product_id`, `warehouse_id`) VALUES
 (1, '2025-10-27 14:26:59.000000', '2025-10-27 14:26:59.000000', '', 30, '567890', 'IN', 2, 1),
-(2, '2025-10-27 14:30:33.000000', '2025-10-27 14:30:33.000000', '', 90, '567890', 'OUT', 2, 1);
+(2, '2025-10-27 14:30:33.000000', '2025-10-27 14:30:33.000000', '', 90, '567890', 'OUT', 2, 1),
+(3, '2025-10-28 15:29:13.000000', '2025-10-28 15:29:13.000000', '', 500, '4567890', 'IN', 6, 1),
+(4, '2025-10-28 15:29:39.000000', '2025-10-28 15:29:39.000000', '', 60, '', 'IN', 2, 2),
+(5, '2025-10-28 15:29:59.000000', '2025-10-28 15:29:59.000000', '', 60, '', 'IN', 6, 2),
+(6, '2025-10-28 15:30:40.000000', '2025-10-28 15:30:40.000000', '', 70, '', 'OUT', 6, 2);
 
 -- --------------------------------------------------------
 
@@ -541,7 +556,7 @@ ALTER TABLE `audit_log`
 -- AUTO_INCREMENT for table `categories`
 --
 ALTER TABLE `categories`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `customers`
@@ -553,7 +568,7 @@ ALTER TABLE `customers`
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `purchase_orders`
@@ -589,13 +604,13 @@ ALTER TABLE `sales_order_items`
 -- AUTO_INCREMENT for table `stock_adjustments`
 --
 ALTER TABLE `stock_adjustments`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `stock_movements`
 --
 ALTER TABLE `stock_movements`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `stock_transfers`
