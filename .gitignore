@@ -38,3 +38,6 @@ build/
 
 # Keep example configuration templates
 !**/.env.example
+.env
+*.docx
+*.pdf
